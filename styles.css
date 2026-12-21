@@ -58,6 +58,20 @@ button { font: inherit; }
 }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #71e2bd; box-shadow: 0 0 12px rgba(113,226,189,.8); }
 
+.contact-marquee { overflow: hidden; border-bottom: 1px solid rgba(255,255,255,.07); background: rgba(15,17,29,.72); }
+.contact-marquee-track { display: flex; width: max-content; animation: marquee-scroll 28s linear infinite; }
+.contact-marquee-group { display: flex; min-height: 54px; flex: 0 0 auto; align-items: center; gap: clamp(24px, 5vw, 64px); padding-inline: 32px; }
+.marquee-brand { gap: 8px; }
+.marquee-brand .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 16px; }
+.marquee-brand .brand-name { font-size: 12px; }
+.marquee-brand .brand-name span { font-size: 8px; }
+.marquee-phone { color: #d7d4e4; font-size: 12px; white-space: nowrap; }
+.marquee-phone:hover { color: var(--cyan); }
+.marquee-social { display: grid; width: 21px; height: 21px; flex: 0 0 auto; place-items: center; color: #bcb4e8; }
+.marquee-social svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.marquee-social .social-dot { fill: currentColor; stroke: none; }
+.marquee-facebook { font-family: Arial, sans-serif; font-size: 21px; font-weight: 700; }
+
 .site-header {
   position: relative;
   z-index: 10;
@@ -262,6 +276,7 @@ button { font: inherit; }
 @keyframes glow-pulse { from { opacity: .65; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
 @keyframes orbit-drift { from { transform: rotate(-25deg) scale(.98); } to { transform: rotate(-19deg) scale(1.04); } }
 @keyframes sparkle { 0%, 100% { opacity: .5; transform: scale(.85) rotate(-10deg); } 50% { opacity: 1; transform: scale(1.15) rotate(15deg); } }
+@keyframes marquee-scroll { to { transform: translateX(-50%); } }
 
 @media (max-width: 900px) {
   .hero { min-height: 590px; grid-template-columns: .95fr 1.05fr; gap: 4px; }
@@ -344,6 +359,7 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .contact-marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; }
   .hero-letter { animation: none; opacity: 1; transform: none; filter: none; }
 }
