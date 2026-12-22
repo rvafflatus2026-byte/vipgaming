@@ -62,9 +62,8 @@ button { font: inherit; }
 .contact-marquee-track { display: flex; width: max-content; animation: marquee-scroll 28s linear infinite; }
 .contact-marquee-group { display: flex; min-height: 54px; flex: 0 0 auto; align-items: center; gap: clamp(24px, 5vw, 64px); padding-inline: 32px; }
 .marquee-brand { gap: 8px; }
-.marquee-brand .brand-mark { width: 28px; height: 28px; border-radius: 9px; font-size: 16px; }
-.marquee-brand .brand-name { font-size: 12px; }
-.marquee-brand .brand-name span { font-size: 8px; }
+.brand-logo { display: block; width: 96px; height: 70px; border-radius: 3px; background: #fff; object-fit: cover; object-position: center; }
+.marquee-brand .brand-logo { width: 72px; height: 52px; }
 .marquee-phone { color: #d7d4e4; font-size: 12px; white-space: nowrap; }
 .marquee-phone:hover { color: var(--cyan); }
 .marquee-social { display: grid; width: 21px; height: 21px; flex: 0 0 auto; place-items: center; color: #bcb4e8; }
