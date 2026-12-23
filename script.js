@@ -20,9 +20,11 @@ navigation.querySelectorAll("a").forEach((link) => {
   });
 });
 
-navigation.querySelector(".nav-cta").addEventListener("click", (event) => {
-  event.preventDefault();
-  inquiryDialog.showModal();
+document.querySelectorAll(".inquiry-trigger").forEach((trigger) => {
+  trigger.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (!inquiryDialog.open) inquiryDialog.showModal();
+  });
 });
 
 document.querySelector(".inquiry-close").addEventListener("click", () => inquiryDialog.close());
