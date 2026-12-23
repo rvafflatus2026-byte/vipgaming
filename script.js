@@ -67,6 +67,8 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 const hero = document.querySelector(".hero");
 const logoOrigin = document.querySelector(".logo-origin");
 const logoDestination = document.querySelector(".logo-destination");
+const logoNextDestination = document.querySelector(".logo-next-destination");
+const logoTargets = [logoDestination, logoNextDestination];
 const logoFlight = document.querySelector(".logo-flight");
 const bannerVideo = logoFlight.querySelector("video");
 
@@ -77,47 +79,69 @@ if (prefersReducedMotion) {
   document.documentElement.classList.add("logo-motion-enhanced");
 
   let animationFrame = 0;
+  const releaseLogo = () => {
+    if (!logoFlight.classList.contains("is-landed")) return;
+
+    document.body.appendChild(logoFlight);
+    logoFlight.classList.remove("is-landed");
+    logoFlight.style.removeProperty("left");
+    logoFlight.style.removeProperty("top");
+    logoFlight.style.removeProperty("width");
+    logoFlight.style.removeProperty("height");
+  };
+
+  const landLogo = (destination) => {
+    logoTargets.forEach((target) => target.classList.toggle("has-video", target === destination));
+    logoFlight.classList.add("is-landed");
+    destination.appendChild(logoFlight);
+    logoFlight.style.removeProperty("left");
+    logoFlight.style.removeProperty("top");
+    logoFlight.style.removeProperty("width");
+    logoFlight.style.removeProperty("height");
+    logoFlight.style.transform = "none";
+    logoFlight.style.opacity = "1";
+  };
+
   const updateLogoFlight = () => {
     animationFrame = 0;
 
     const heroTop = hero.getBoundingClientRect().top + window.scrollY;
     const startScroll = heroTop + hero.offsetHeight * 0.12;
     const destinationTop = logoDestination.getBoundingClientRect().top + window.scrollY;
-    const endScroll = Math.max(startScroll + 1, destinationTop - window.innerHeight * 0.42);
-    const progress = Math.max(0, Math.min(1, (window.scrollY - startScroll) / (endScroll - startScroll)));
+    const firstEndScroll = Math.max(startScroll + 1, destinationTop - window.innerHeight * 0.42);
+    const secondStartScroll = firstEndScroll + Math.max(120, window.innerHeight * 0.18);
+    const nextDestinationTop = logoNextDestination.getBoundingClientRect().top + window.scrollY;
+    const secondEndScroll = Math.max(secondStartScroll + 1, nextDestinationTop - window.innerHeight * 0.42);
+    const isSecondLeg = window.scrollY > secondStartScroll;
+    const from = isSecondLeg ? logoDestination : logoOrigin;
+    const to = isSecondLeg ? logoNextDestination : logoDestination;
+    const legStartScroll = isSecondLeg ? secondStartScroll : startScroll;
+    const legEndScroll = isSecondLeg ? secondEndScroll : firstEndScroll;
+    const progress = Math.max(0, Math.min(1, (window.scrollY - legStartScroll) / (legEndScroll - legStartScroll)));
 
     if (progress >= 1) {
       if (bannerVideo.readyState >= 2 || bannerVideo.error) {
-        if (!logoFlight.classList.contains("is-landed")) {
-          logoFlight.classList.add("is-landed");
-          logoDestination.classList.add("has-video");
-          logoDestination.appendChild(logoFlight);
-        }
-        logoFlight.style.transform = "none";
-        logoFlight.style.opacity = "1";
+        if (logoFlight.parentElement !== to) landLogo(to);
         return;
       }
 
-      const end = logoDestination.getBoundingClientRect();
-      const start = logoOrigin.getBoundingClientRect();
+      releaseLogo();
+      const end = to.getBoundingClientRect();
+      const start = from.getBoundingClientRect();
+      logoFlight.style.width = `${start.width}px`;
+      logoFlight.style.height = `${start.height}px`;
       logoFlight.style.transform = `translate3d(${end.left}px, ${end.top}px, 0) scale(${end.width / start.width}, ${end.height / start.height})`;
       logoFlight.style.opacity = "1";
       return;
     }
 
-    if (logoFlight.classList.contains("is-landed")) {
-      document.body.appendChild(logoFlight);
-      logoFlight.classList.remove("is-landed");
-      logoDestination.classList.remove("has-video");
-      logoFlight.style.removeProperty("left");
-      logoFlight.style.removeProperty("top");
-      logoFlight.style.removeProperty("width");
-      logoFlight.style.removeProperty("height");
-    }
+    releaseLogo();
 
     const easedProgress = progress * progress * (3 - 2 * progress);
-    const start = logoOrigin.getBoundingClientRect();
-    const end = logoDestination.getBoundingClientRect();
+    const start = from.getBoundingClientRect();
+    const end = to.getBoundingClientRect();
+    logoFlight.style.width = `${start.width}px`;
+    logoFlight.style.height = `${start.height}px`;
     const centerX = start.left + start.width / 2 + (end.left + end.width / 2 - start.left - start.width / 2) * easedProgress;
     const centerY = start.top + start.height / 2 + (end.top + end.height / 2 - start.top - start.height / 2) * easedProgress;
     const pop = Math.sin(progress * Math.PI);
