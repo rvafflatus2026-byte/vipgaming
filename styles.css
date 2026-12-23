@@ -99,7 +99,10 @@ button { font: inherit; }
 .hero-copy { position: relative; z-index: 2; max-width: 520px; padding-top: 9px; animation: fade-up .8s both; }
 .hero .eyebrow, .contact .eyebrow { color: #c6c1b4; }
 .hero h1 { margin: 27px 0 21px; color: #f5f2e9; font-family: var(--font-display); font-size: clamp(54px, 4.8vw, 72px); font-weight: 500; letter-spacing: -.075em; line-height: .99; }
+.hero-wave { display: inline-block; transform-origin: left bottom; animation: hero-wave 4.8s ease-in-out infinite; }
+.hero-wave-second { animation-delay: .22s; }
 .hero-highlight { color: #edb72f; }
+.hero-wave-second .hero-highlight { animation: hero-highlight-color 5.6s ease-in-out infinite; }
 .hero-description { max-width: 440px; margin: 0; color: #c4c1b6; font-size: 15px; line-height: 1.85; }
 .hero-actions { display: flex; align-items: center; gap: 27px; margin-top: 29px; }
 .button { display: inline-flex; min-height: 49px; align-items: center; justify-content: center; gap: 18px; padding: 0 21px; border: 1px solid transparent; border-radius: 4px; font-size: 12px; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
@@ -290,6 +293,8 @@ html.logo-motion-static .logo-target:not(.logo-destination) { display: none; }
 
 @keyframes fade-up { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-wave { 0%, 100% { transform: translateY(0) skewY(0); } 25% { transform: translateY(-2px) skewY(-.25deg); } 50% { transform: translateY(1px) skewY(.25deg); } 75% { transform: translateY(-1px) skewY(-.1deg); } }
+@keyframes hero-highlight-color { 0%, 100% { color: #edb72f; } 50% { color: #f4c95e; } }
 @keyframes window-float { 0%, 100% { transform: translateY(0) rotateY(-4deg) rotateX(2deg); } 50% { transform: translateY(-8px) rotateY(-4deg) rotateX(2deg); } }
 @keyframes badge-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
 @keyframes glow-pulse { from { opacity: .65; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
@@ -399,5 +404,6 @@ html.logo-motion-static .logo-target:not(.logo-destination) { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .hero-wave, .hero-wave-second .hero-highlight { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
