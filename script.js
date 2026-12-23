@@ -68,8 +68,10 @@ const hero = document.querySelector(".hero");
 const logoOrigin = document.querySelector(".logo-origin");
 const logoDestination = document.querySelector(".logo-destination");
 const logoFlight = document.querySelector(".logo-flight");
+const bannerVideo = logoFlight.querySelector("video");
 
 if (prefersReducedMotion) {
+  bannerVideo.pause();
   document.documentElement.classList.add("logo-motion-static");
 } else {
   document.documentElement.classList.add("logo-motion-enhanced");
@@ -83,6 +85,36 @@ if (prefersReducedMotion) {
     const destinationTop = logoDestination.getBoundingClientRect().top + window.scrollY;
     const endScroll = Math.max(startScroll + 1, destinationTop - window.innerHeight * 0.42);
     const progress = Math.max(0, Math.min(1, (window.scrollY - startScroll) / (endScroll - startScroll)));
+
+    if (progress >= 1) {
+      if (bannerVideo.readyState >= 2 || bannerVideo.error) {
+        if (!logoFlight.classList.contains("is-landed")) {
+          logoFlight.classList.add("is-landed");
+          logoDestination.classList.add("has-video");
+          logoDestination.appendChild(logoFlight);
+        }
+        logoFlight.style.transform = "none";
+        logoFlight.style.opacity = "1";
+        return;
+      }
+
+      const end = logoDestination.getBoundingClientRect();
+      const start = logoOrigin.getBoundingClientRect();
+      logoFlight.style.transform = `translate3d(${end.left}px, ${end.top}px, 0) scale(${end.width / start.width}, ${end.height / start.height})`;
+      logoFlight.style.opacity = "1";
+      return;
+    }
+
+    if (logoFlight.classList.contains("is-landed")) {
+      document.body.appendChild(logoFlight);
+      logoFlight.classList.remove("is-landed");
+      logoDestination.classList.remove("has-video");
+      logoFlight.style.removeProperty("left");
+      logoFlight.style.removeProperty("top");
+      logoFlight.style.removeProperty("width");
+      logoFlight.style.removeProperty("height");
+    }
+
     const easedProgress = progress * progress * (3 - 2 * progress);
     const start = logoOrigin.getBoundingClientRect();
     const end = logoDestination.getBoundingClientRect();
@@ -95,11 +127,9 @@ if (prefersReducedMotion) {
     const top = centerY - height / 2 - pop * Math.min(110, window.innerHeight * 0.14);
     const scaleX = width / start.width;
     const scaleY = height / start.height;
-    const landingFade = Math.max(0, Math.min(1, (progress - 0.92) / 0.08));
 
     logoFlight.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${scaleX}, ${scaleY})`;
-    logoFlight.style.opacity = String(1 - landingFade);
-    logoDestination.querySelector("img").style.opacity = String(landingFade);
+    logoFlight.style.opacity = "1";
   };
 
   const scheduleLogoFlightUpdate = () => {
@@ -108,6 +138,7 @@ if (prefersReducedMotion) {
 
   window.addEventListener("scroll", scheduleLogoFlightUpdate, { passive: true });
   window.addEventListener("resize", scheduleLogoFlightUpdate);
+  bannerVideo.addEventListener("loadeddata", scheduleLogoFlightUpdate);
   updateLogoFlight();
 }
 

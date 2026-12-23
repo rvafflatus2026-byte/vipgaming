@@ -118,20 +118,23 @@ button { font: inherit; }
 .hero-scroll { position: absolute; bottom: 36px; left: 46px; display: flex; align-items: center; gap: 11px; color: #aaa79d; font-size: 8px; letter-spacing: .16em; }
 .hero-scroll span { width: 28px; height: 1px; background: var(--gold); }
 .brand-banner { position: relative; display: flex; flex: 0 0 auto; align-items: center; gap: 10px; padding: 7px; overflow: hidden; border: 1px solid rgba(201,150,34,.55); border-radius: 9px; background-color: #f5f2e9; background-image: linear-gradient(rgba(138,105,34,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(138,105,34,.12) 1px, transparent 1px); background-size: 9px 9px; box-shadow: 0 0 25px rgba(218,169,50,.22); }
-.brand-banner img { display: block; width: 58px; height: 58px; flex: 0 0 auto; border: 3px solid #f5f2e9; border-radius: 8px; object-fit: cover; }
+.brand-banner-video { display: block; width: 76px; height: 76px; flex: 0 0 auto; border: 3px solid #f5f2e9; border-radius: 8px; background: #171914; object-fit: cover; }
+.brand-banner-poster { display: block; width: 76px; height: 76px; flex: 0 0 auto; border: 3px solid #f5f2e9; border-radius: 8px; object-fit: cover; }
 .brand-banner-copy { display: grid; gap: 5px; color: #34342f; white-space: nowrap; }
 .brand-banner-copy strong { font-family: var(--font-display); font-size: 10px; letter-spacing: .08em; }
 .brand-banner-copy small { color: #77746c; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
-.logo-origin { position: absolute; z-index: 4; right: 24px; bottom: 24px; width: 190px; height: 74px; }
+.logo-origin { position: absolute; z-index: 4; right: 24px; bottom: 24px; width: 230px; height: 92px; }
 .service-card-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 23px; }
 .service-card-brand-row .service-icon { margin-top: 0; }
-.logo-destination { width: 176px; height: 72px; }
-.logo-flight { position: fixed; z-index: 8; top: 0; left: 0; display: flex; width: 190px; height: 74px; align-items: center; gap: 10px; padding: 7px; overflow: hidden; border: 1px solid rgba(201,150,34,.55); border-radius: 9px; background-color: #f5f2e9; background-image: linear-gradient(rgba(138,105,34,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(138,105,34,.12) 1px, transparent 1px); background-size: 9px 9px; box-shadow: 0 0 30px rgba(218,169,50,.28); opacity: 0; pointer-events: none; transform-origin: top left; will-change: transform, opacity; }
+.logo-destination { width: 210px; height: 92px; }
+.logo-flight { position: fixed; z-index: 8; top: 0; left: 0; display: flex; width: 230px; height: 92px; align-items: center; gap: 10px; padding: 7px; overflow: hidden; border: 1px solid rgba(201,150,34,.55); border-radius: 9px; background-color: #f5f2e9; background-image: linear-gradient(rgba(138,105,34,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(138,105,34,.12) 1px, transparent 1px); background-size: 9px 9px; box-shadow: 0 0 30px rgba(218,169,50,.28); opacity: 0; pointer-events: none; transform-origin: top left; will-change: transform, opacity; }
 .logo-flight::before { position: absolute; z-index: 0; inset: -12px; border-radius: 14px; background-image: linear-gradient(rgba(233,175,33,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(233,175,33,.2) 1px, transparent 1px); background-size: 8px 8px; content: ""; filter: drop-shadow(0 0 10px rgba(233,175,33,.45)); mask-image: radial-gradient(closest-side, #000 65%, transparent); }
-.logo-flight img, .logo-flight .brand-banner-copy { position: relative; z-index: 1; }
-.logo-flight img { display: block; width: 58px; height: 58px; flex: 0 0 auto; border: 3px solid #f5f2e9; border-radius: 8px; object-fit: cover; }
+.logo-flight .brand-banner-video, .logo-flight .brand-banner-copy { position: relative; z-index: 1; }
 html.logo-motion-enhanced .logo-flight::before { animation: grid-shimmer 2.8s ease-in-out infinite alternate; }
-html.logo-motion-enhanced .logo-origin img, html.logo-motion-enhanced .logo-origin .brand-banner-copy, html.logo-motion-enhanced .logo-destination img, html.logo-motion-enhanced .logo-destination .brand-banner-copy { opacity: 0; }
+html.logo-motion-enhanced .logo-destination > .brand-banner-poster, html.logo-motion-enhanced .logo-destination > .brand-banner-copy { opacity: 0; }
+html.logo-motion-enhanced .logo-destination.has-video > .brand-banner-poster, html.logo-motion-enhanced .logo-destination.has-video > .brand-banner-copy { display: none; }
+.logo-destination .logo-flight.is-landed { position: relative; z-index: auto; top: auto; left: auto; width: 100%; height: 100%; gap: 10px; padding: 0; overflow: visible; transform: none; border: 0; border-radius: 0; background: transparent; box-shadow: none; opacity: 1; will-change: auto; }
+.logo-destination .logo-flight.is-landed::before { display: none; }
 html.logo-motion-static .logo-origin { visibility: hidden; }
 html.logo-motion-static .logo-flight { display: none; }
 
@@ -339,11 +342,12 @@ html.logo-motion-static .logo-flight { display: none; }
   .trust-inner { min-height: 100px; grid-template-columns: minmax(0,1fr); align-items: center; align-content: center; gap: 9px 14px; }
   .trust-inner > span:first-child { grid-column: 1; grid-row: 1; }
   .trust-inner > div { grid-column: 1 / -1; grid-row: 2; }
-  .logo-origin { right: 14px; bottom: 16px; width: 164px; height: 70px; }
-  .logo-origin img { width: 50px; height: 50px; }
-  .logo-origin { gap: 8px; padding: 6px; }
+  .logo-origin { right: 14px; bottom: 16px; width: 164px; height: 70px; gap: 8px; padding: 6px; }
+  .logo-flight { width: 164px; height: 70px; gap: 8px; padding: 6px; }
+  .logo-flight .brand-banner-video { width: 50px; height: 50px; }
   .logo-destination { width: 143px; height: 64px; gap: 6px; padding: 6px; }
-  .logo-destination img { width: 40px; height: 40px; }
+  .brand-banner-poster { width: 40px; height: 40px; }
+  .logo-destination .logo-flight.is-landed { gap: 6px; }
   .brand-banner-copy strong { font-size: 9px; }
   .brand-banner-copy small { font-size: 6px; }
   .section-space { padding-block: 82px; }
@@ -383,8 +387,8 @@ html.logo-motion-static .logo-flight { display: none; }
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 250px; padding: 20px; }
   .service-card p { font-size: 12px; }
-  .logo-destination { width: 176px; height: 72px; gap: 10px; padding: 7px; }
-  .logo-destination img { width: 58px; height: 58px; }
+  .logo-destination { width: 176px; height: 74px; gap: 10px; padding: 7px; }
+  .logo-destination .brand-banner-poster { width: 58px; height: 58px; }
   .section-heading h2, .approach h2, .about h2 { font-size: 36px; }
 }
 @keyframes window-float-mobile { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
