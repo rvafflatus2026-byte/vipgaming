@@ -33,7 +33,7 @@
           <a href="#services">Services</a>
           <a href="#approach">Our approach</a>
           <a href="#about">About</a>
-          <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+          <a class="nav-cta" href="#inquiry-dialog">Let’s talk <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
 
@@ -208,6 +208,60 @@
           <div class="contact-decoration" aria-hidden="true"><div></div><span>V</span><i>✳</i></div>
         </section>
       </main>
+
+      <dialog class="inquiry-dialog" id="inquiry-dialog" aria-labelledby="inquiry-title">
+        <button class="inquiry-close" type="button" aria-label="Close form">&times;</button>
+        <div class="inquiry-heading">
+          <p class="eyebrow">LET’S BUILD SOMETHING GOOD</p>
+          <h2 id="inquiry-title">Tell us a little more.</h2>
+        </div>
+        <form class="inquiry-form" id="inquiry-form">
+          <section class="inquiry-step" id="inquiry-step-one" aria-labelledby="inquiry-title">
+            <p class="inquiry-step-count">STEP 1 OF 2</p>
+            <label class="inquiry-field">
+              <span>Your name</span>
+              <input name="name" type="text" autocomplete="name" required />
+            </label>
+            <label class="inquiry-field">
+              <span>Phone number</span>
+              <input name="phone" type="tel" autocomplete="tel" required />
+            </label>
+            <button class="button button-primary inquiry-next" id="inquiry-next" type="button">Continue <span aria-hidden="true">→</span></button>
+          </section>
+          <section class="inquiry-step" id="inquiry-step-two" aria-labelledby="project-question" hidden>
+            <p class="inquiry-step-count">STEP 2 OF 2</p>
+            <p class="inquiry-welcome" id="inquiry-welcome"></p>
+            <h3 id="project-question">Tell me about your project.</h3>
+            <label class="inquiry-field">
+              <span>What type of work are you looking for?</span>
+              <select name="work-type" required>
+                <option value="" selected disabled>Select a service</option>
+                <option>Website Designing</option>
+                <option>AI Digital Marketing</option>
+                <option>Android App Development</option>
+                <option>Cloud &amp; Server Solutions</option>
+                <option>Software &amp; Product Solutions</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="inquiry-field">
+              <span>Project details</span>
+              <textarea name="project" rows="3" placeholder="What are you hoping to create?"></textarea>
+            </label>
+            <div class="inquiry-actions">
+              <button class="button button-quiet" id="inquiry-back" type="button">Back</button>
+              <button class="button button-primary" type="submit">Submit <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="inquiry-note">This form is a preview. It does not send or save your information.</p>
+          </section>
+        </form>
+        <section class="inquiry-confirmation" id="inquiry-confirmation" aria-live="polite" hidden>
+          <p class="inquiry-welcome" id="inquiry-thanks"></p>
+          <h3>Thanks for sharing your idea.</h3>
+          <p>Your information was not sent or saved. To get in touch, email <a href="mailto:hello@vipgaming.com">hello@vipgaming.com</a>.</p>
+          <button class="button button-primary" id="inquiry-done" type="button">Done</button>
+        </section>
+      </dialog>
 
       <footer class="site-footer section-wrap">
         <a class="brand" href="#home" aria-label="VIP Gaming home">
