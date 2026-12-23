@@ -58,11 +58,6 @@ button { font: inherit; }
 }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #e9af21; box-shadow: 0 0 12px rgba(233,175,33,.45); }
 
-.contact-marquee { overflow: hidden; border-bottom: 1px solid rgba(25,26,22,.12); background: #ebe7dc; }
-.contact-marquee-track { display: flex; width: max-content; animation: marquee-scroll 28s linear infinite; }
-.contact-marquee-group { display: flex; min-width: 50vw; min-height: 50px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 32px; padding-inline: 24px; }
-.marquee-quote { color: #34342f; font-family: var(--font-display); font-size: 13px; font-weight: 500; letter-spacing: .01em; white-space: nowrap; }
-.marquee-mark { color: #a97910; font-size: 13px; }
 .brand-logo { display: block; width: 86px; height: 63px; border-radius: 3px; background: #f5f2e9; object-fit: cover; object-position: center; }
 
 .site-header {
@@ -257,8 +252,6 @@ button { font: inherit; }
 @keyframes glow-pulse { from { opacity: .65; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
 @keyframes orbit-drift { from { transform: rotate(-25deg) scale(.98); } to { transform: rotate(-19deg) scale(1.04); } }
 @keyframes sparkle { 0%, 100% { opacity: .5; transform: scale(.85) rotate(-10deg); } 50% { opacity: 1; transform: scale(1.15) rotate(15deg); } }
-@keyframes marquee-scroll { to { transform: translateX(-50%); } }
-
 @media (max-width: 900px) {
   .hero { min-height: 590px; grid-template-columns: .95fr 1.05fr; gap: 4px; }
   .hero h1 { font-size: clamp(42px, 6vw, 68px); }
@@ -347,6 +340,5 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-  .contact-marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; }
 }
