@@ -80,19 +80,24 @@ if (prefersReducedMotion) {
 
     const heroTop = hero.getBoundingClientRect().top + window.scrollY;
     const startScroll = heroTop + hero.offsetHeight * 0.12;
-    const endScroll = heroTop + hero.offsetHeight * 0.88;
+    const destinationTop = logoDestination.getBoundingClientRect().top + window.scrollY;
+    const endScroll = Math.max(startScroll + 1, destinationTop - window.innerHeight * 0.42);
     const progress = Math.max(0, Math.min(1, (window.scrollY - startScroll) / (endScroll - startScroll)));
     const easedProgress = progress * progress * (3 - 2 * progress);
     const start = logoOrigin.getBoundingClientRect();
     const end = logoDestination.getBoundingClientRect();
-    const left = start.left + (end.left - start.left) * easedProgress;
-    const top = start.top + (end.top - start.top) * easedProgress;
-    const size = start.width + (end.width - start.width) * easedProgress;
+    const centerX = start.left + start.width / 2 + (end.left + end.width / 2 - start.left - start.width / 2) * easedProgress;
+    const centerY = start.top + start.height / 2 + (end.top + end.height / 2 - start.top - start.height / 2) * easedProgress;
+    const pop = Math.sin(progress * Math.PI);
+    const width = (start.width + (end.width - start.width) * easedProgress) * (1 + pop * 0.12);
+    const height = (start.height + (end.height - start.height) * easedProgress) * (1 + pop * 0.12);
+    const left = centerX - width / 2;
+    const top = centerY - height / 2 - pop * Math.min(110, window.innerHeight * 0.14);
+    const scaleX = width / start.width;
+    const scaleY = height / start.height;
     const landingFade = Math.max(0, Math.min(1, (progress - 0.92) / 0.08));
 
-    logoFlight.style.width = `${size}px`;
-    logoFlight.style.height = `${size}px`;
-    logoFlight.style.transform = `translate3d(${left}px, ${top}px, 0)`;
+    logoFlight.style.transform = `translate3d(${left}px, ${top}px, 0) scale(${scaleX}, ${scaleY})`;
     logoFlight.style.opacity = String(1 - landingFade);
     logoDestination.querySelector("img").style.opacity = String(landingFade);
   };
