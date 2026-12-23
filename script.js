@@ -66,9 +66,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 const hero = document.querySelector(".hero");
 const logoOrigin = document.querySelector(".logo-origin");
-const logoDestination = document.querySelector(".logo-destination");
-const logoNextDestination = document.querySelector(".logo-next-destination");
-const logoTargets = [logoDestination, logoNextDestination];
+const logoTargets = Array.from(document.querySelectorAll(".logo-target"));
 const logoFlight = document.querySelector(".logo-flight");
 const bannerVideo = logoFlight.querySelector("video");
 
@@ -107,16 +105,27 @@ if (prefersReducedMotion) {
 
     const heroTop = hero.getBoundingClientRect().top + window.scrollY;
     const startScroll = heroTop + hero.offsetHeight * 0.12;
-    const destinationTop = logoDestination.getBoundingClientRect().top + window.scrollY;
-    const firstEndScroll = Math.max(startScroll + 1, destinationTop - window.innerHeight * 0.42);
-    const secondStartScroll = firstEndScroll + Math.max(120, window.innerHeight * 0.18);
-    const nextDestinationTop = logoNextDestination.getBoundingClientRect().top + window.scrollY;
-    const secondEndScroll = Math.max(secondStartScroll + 1, nextDestinationTop - window.innerHeight * 0.42);
-    const isSecondLeg = window.scrollY > secondStartScroll;
-    const from = isSecondLeg ? logoDestination : logoOrigin;
-    const to = isSecondLeg ? logoNextDestination : logoDestination;
-    const legStartScroll = isSecondLeg ? secondStartScroll : startScroll;
-    const legEndScroll = isSecondLeg ? secondEndScroll : firstEndScroll;
+    const legPause = Math.max(120, window.innerHeight * 0.18);
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    let from = logoOrigin;
+    let to = logoTargets[0];
+    let legStartScroll = startScroll;
+    let legEndScroll = startScroll + 1;
+
+    for (let index = 0; index < logoTargets.length; index += 1) {
+      const target = logoTargets[index];
+      const targetTop = target.getBoundingClientRect().top + window.scrollY;
+      legEndScroll = Math.min(maxScroll, Math.max(legStartScroll + 1, targetTop - window.innerHeight * 0.42));
+      to = target;
+
+      if (window.scrollY <= legEndScroll || index === logoTargets.length - 1) break;
+      const nextLegStart = legEndScroll + legPause;
+      if (window.scrollY < nextLegStart) break;
+
+      from = target;
+      legStartScroll = nextLegStart;
+    }
+
     const progress = Math.max(0, Math.min(1, (window.scrollY - legStartScroll) / (legEndScroll - legStartScroll)));
 
     if (progress >= 1) {

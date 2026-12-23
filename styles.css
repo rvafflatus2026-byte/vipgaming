@@ -124,8 +124,10 @@ button { font: inherit; }
 .brand-banner-copy strong { font-family: var(--font-display); font-size: 10px; letter-spacing: .08em; }
 .brand-banner-copy small { color: #77746c; font-size: 7px; font-weight: 700; letter-spacing: .08em; }
 .logo-origin { position: absolute; z-index: 4; right: 24px; bottom: 24px; width: 230px; height: 92px; }
-.logo-destination, .logo-next-destination { width: 210px; height: 92px; }
+.logo-target { width: 210px; height: 92px; }
 .logo-next-destination { margin-top: 26px; }
+.logo-about-destination { margin-top: 26px; }
+.logo-contact-destination { margin: 26px auto 0; }
 .logo-flight { position: fixed; z-index: 8; top: 0; left: 0; display: flex; width: 230px; height: 92px; align-items: center; gap: 10px; padding: 7px; overflow: hidden; border: 1px solid rgba(201,150,34,.55); border-radius: 9px; background-color: #f5f2e9; background-image: linear-gradient(rgba(138,105,34,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(138,105,34,.12) 1px, transparent 1px); background-size: 9px 9px; box-shadow: 0 0 30px rgba(218,169,50,.28); opacity: 0; pointer-events: none; transform-origin: top left; will-change: transform, opacity; }
 .logo-flight::before { position: absolute; z-index: 0; inset: -12px; border-radius: 14px; background-image: linear-gradient(rgba(233,175,33,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(233,175,33,.2) 1px, transparent 1px); background-size: 8px 8px; content: ""; filter: drop-shadow(0 0 10px rgba(233,175,33,.45)); mask-image: radial-gradient(closest-side, #000 65%, transparent); }
 .logo-flight .brand-banner-video, .logo-flight .brand-banner-copy { position: relative; z-index: 1; }
@@ -136,7 +138,7 @@ html.logo-motion-enhanced .logo-target.has-video > .brand-banner-poster, html.lo
 .logo-target .logo-flight.is-landed::before { display: none; }
 html.logo-motion-static .logo-origin { visibility: hidden; }
 html.logo-motion-static .logo-flight { display: none; }
-html.logo-motion-static .logo-next-destination { display: none; }
+html.logo-motion-static .logo-target:not(.logo-destination) { display: none; }
 
 .hero-art { position: relative; display: grid; min-width: 0; min-height: 530px; place-items: center; perspective: 1100px; animation: fade-in 1.1s .1s both; }
 .art-glow { position: absolute; width: 94%; height: 90%; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(218,163,36,.17), transparent 62%); filter: blur(52px); animation: glow-pulse 8s ease-in-out infinite alternate; }
@@ -346,7 +348,7 @@ html.logo-motion-static .logo-next-destination { display: none; }
   .logo-origin { right: 14px; bottom: 16px; width: 164px; height: 70px; gap: 8px; padding: 6px; }
   .logo-flight { width: 164px; height: 70px; gap: 8px; padding: 6px; }
   .logo-flight .brand-banner-video { width: 50px; height: 50px; }
-  .logo-destination, .logo-next-destination { width: 143px; height: 64px; gap: 6px; padding: 6px; }
+  .logo-target { width: 143px; height: 64px; gap: 6px; padding: 6px; }
   .brand-banner-poster { width: 40px; height: 40px; }
   .logo-target .logo-flight.is-landed { gap: 6px; }
   .brand-banner-copy strong { font-size: 9px; }
@@ -389,7 +391,7 @@ html.logo-motion-static .logo-next-destination { display: none; }
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 250px; padding: 20px; }
   .service-card p { font-size: 12px; }
-  .logo-destination, .logo-next-destination { width: 176px; height: 74px; gap: 10px; padding: 7px; }
+  .logo-target { width: 176px; height: 74px; gap: 10px; padding: 7px; }
   .logo-target .brand-banner-poster { width: 58px; height: 58px; }
   .section-heading h2, .approach h2, .about h2 { font-size: 36px; }
 }
